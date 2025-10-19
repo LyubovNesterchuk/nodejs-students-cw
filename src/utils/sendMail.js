@@ -1,0 +1,16 @@
+import nodemailer from 'nodemailer';
+
+
+// Підключення до SMTP-сервера Brevo (Sendinblue) відбувається за допомогою host, port, auth.
+const transporter = nodemailer.createTransport({
+  host: process.env.SMTP_HOST,
+  port: process.env.SMTP_PORT,
+  auth: {
+    user: process.env.SMTP_USER,
+    pass: process.env.SMTP_PASSWORD,
+  },
+});
+
+export const sendMail = async (options) => {
+  return await transporter.sendMail(options);
+};
